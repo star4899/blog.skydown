@@ -1,5 +1,10 @@
-package-lock.json
-private/
-public/
-public_dev__/
-node_modules/
+/node_modules/
+/.next/
+/out/
+/next-env.d.ts
+*.tsbuildinfo
+.env*
+!.env.example
+/private/
+/graphify-out/
+/supabase/.temp/

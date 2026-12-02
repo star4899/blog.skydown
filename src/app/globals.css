@@ -1,0 +1,200 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@font-face {
+  font-family: "Lato";
+  font-style: normal;
+  font-weight: normal;
+  font-display: swap;
+  src: url("/fonts/Lato.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Noto Sans";
+  font-style: normal;
+  font-weight: normal;
+  font-display: swap;
+  src: url("/fonts/NotoSans.woff2") format("woff2");
+}
+
+:root {
+  --background: #f1f1f1;
+  --foreground: #333333;
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: #36738e;
+  --primary-foreground: #ffffff;
+  --primary-hover: #2b596f;
+  --secondary: var(--muted);
+  --secondary-foreground: var(--foreground);
+  --muted: #efefef;
+  --muted-foreground: #666666;
+  --accent: #eefaff;
+  --accent-foreground: var(--primary);
+  --destructive: #b33333;
+  --destructive-foreground: #ffffff;
+  --border: #dddddd;
+  --input: #747474;
+  --ring: var(--primary);
+  --ring-inverse: var(--brand-foreground);
+  --brand: #3f87a6;
+  --brand-foreground: #ffffff;
+  --overlay: rgb(255 255 255 / 50%);
+  --warning: #fff3d4;
+  --warning-foreground: #624214;
+  --code-background: #eeeeee;
+  --radius: 0.25rem;
+}
+
+@theme inline {
+  --color-code-background: var(--code-background);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning: var(--warning);
+  --color-overlay: var(--overlay);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand: var(--brand);
+  --color-ring-inverse: var(--ring-inverse);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --font-sans: "Lato", Consolas, sans-serif;
+  --font-noto: "Noto Sans", sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.75);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) * 1.25);
+  --radius-xl: calc(var(--radius) * 1.5);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-xs text-foreground antialiased;
+    line-height: normal;
+    text-rendering: optimizeLegibility;
+  }
+}
+
+::selection {
+  background: var(--brand);
+  color: var(--brand-foreground);
+}
+
+.post-content {
+  overflow-wrap: break-word;
+}
+.post-content img {
+  max-width: 100%;
+  height: auto;
+  cursor: pointer;
+}
+.post-content a {
+  color: var(--primary);
+  transition: color 0.5s;
+}
+.post-content a:hover {
+  color: var(--primary-hover);
+}
+.post-content p {
+  line-height: 180%;
+  word-break: break-all;
+}
+.post-content .code_box {
+  margin: 20px 0;
+  overflow: hidden;
+  color: var(--foreground);
+}
+.post-content .code_box > pre {
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-left: 5px solid var(--brand);
+  background: var(--code-background);
+  padding: 10px 30px 10px 70px;
+  counter-reset: skycode;
+}
+.post-content .code_box code {
+  font-family: Consolas, Monaco, "Andale Mono", "Ubuntu Mono", monospace;
+}
+.post-content code.code_node {
+  display: inline-block;
+  border-radius: 2px;
+  background: var(--code-background);
+  padding: 0 2px;
+  font-family:
+    Consolas, "Noto Sans", Monaco, "Andale Mono", "Ubuntu Mono", monospace;
+  line-height: 150%;
+}
+.post-content .background_box,
+.post-content .normal_box {
+  margin: 10px 0;
+  background: var(--code-background);
+  padding: 10px;
+}
+.post-content .border_box {
+  margin: 10px 0;
+  border: 5px solid var(--code-background);
+  padding: 10px;
+}
+.post-content .iframe_wrap {
+  max-width: 53.375rem;
+}
+.post-content .iframe_wrap > div {
+  position: relative;
+  aspect-ratio: 16 / 9;
+}
+.post-content .iframe_wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.post-content blockquote {
+  border-left: 5px solid var(--brand);
+  padding-left: 10px;
+}
+.post-content table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+.post-content th,
+.post-content td {
+  border: 1px solid #ddd;
+  padding: 5px;
+}
+
+#wrap :focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+#wrap header :focus-visible {
+  outline-color: var(--ring-inverse);
+}
